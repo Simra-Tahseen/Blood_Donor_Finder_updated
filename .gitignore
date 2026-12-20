@@ -1,0 +1,29 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+
+# Node
+db-viewer/node_modules/
+node_modules/
+
+# Local databases and runtime state
+*.db
+*.mv.db
+*.trace.db
+.blood-donor-finder/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/*.log
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

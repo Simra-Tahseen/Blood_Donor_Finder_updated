@@ -1,0 +1,13 @@
+{
+  "name": "blood-donor-finder-db-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local MySQL table viewer for Blood Donor Finder",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.14.3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-BloodDonorFinderApplication<com.blooddonorfinder-blood-donor-finder-backend>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.blooddonorfinder.BloodDonorFinderApplication",
+            "projectName": "com.blooddonorfinder-blood-donor-finder-backend",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

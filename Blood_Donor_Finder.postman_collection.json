@@ -1,0 +1,371 @@
+{
+  "info": {
+    "name": "Blood Donor Finder API",
+    "_postman_id": "bdf-api-collection-v1",
+    "description": "Complete API collection for Blood Donor Finder & Emergency Blood Request Network.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (First user becomes Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.token) { pm.collectionVariables.set('token', json.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.token) { pm.collectionVariables.set('token', json.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bootstrap",
+      "item": [
+        {
+          "name": "Get Bootstrap Data",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/bootstrap"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Donors",
+      "item": [
+        {
+          "name": "Create Donor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"BDNPOSTMAN01\",\n  \"name\": \"Aarav Sharma\",\n  \"age\": 25,\n  \"weight\": 68,\n  \"gender\": \"Male\",\n  \"blood\": \"O+\",\n  \"phone\": \"9876543288\",\n  \"email\": \"aarav@example.com\",\n  \"state\": \"Telangana\",\n  \"district\": \"Hyderabad\",\n  \"mandal\": \"\",\n  \"village\": \"\",\n  \"pincode\": \"500001\",\n  \"address\": \"12-3-45 Main Road\",\n  \"availability\": \"Available\",\n  \"lastDonation\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/donors"
+          }
+        },
+        {
+          "name": "Update Donor (Auth)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"BDNPOSTMAN01\",\n  \"name\": \"Aarav Sharma\",\n  \"age\": 26,\n  \"weight\": 70,\n  \"gender\": \"Male\",\n  \"blood\": \"O+\",\n  \"phone\": \"9876543288\",\n  \"email\": \"aarav@example.com\",\n  \"state\": \"Telangana\",\n  \"district\": \"Hyderabad\",\n  \"mandal\": \"\",\n  \"village\": \"\",\n  \"pincode\": \"500001\",\n  \"address\": \"12-3-45 Main Road\",\n  \"availability\": \"Available\",\n  \"lastDonation\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/donors/BDNPOSTMAN01"
+          }
+        },
+        {
+          "name": "Update Donor Availability",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability\": \"Unavailable\"\n}"
+            },
+            "url": "{{baseUrl}}/api/donors/BDNPOSTMAN01/availability"
+          }
+        },
+        {
+          "name": "Lookup Donor Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"BDNPOSTMAN01\",\n  \"phone\": \"9876543288\"\n}"
+            },
+            "url": "{{baseUrl}}/api/donors/profile/lookup"
+          }
+        },
+        {
+          "name": "Reveal Donor Contact",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/donors/BDNPOSTMAN01/contact"
+          }
+        },
+        {
+          "name": "Delete Donor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/donors/BDNPOSTMAN01"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blood Requests",
+      "item": [
+        {
+          "name": "Create Blood Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"REQPOSTMAN01\",\n  \"patient\": \"Rahul Verma\",\n  \"blood\": \"O+\",\n  \"units\": 2,\n  \"hospital\": \"City Hospital\",\n  \"phone\": \"9876500001\",\n  \"state\": \"Telangana\",\n  \"district\": \"Hyderabad\",\n  \"mandal\": \"\",\n  \"village\": \"\",\n  \"urgency\": \"Urgent\",\n  \"requiredDate\": \"2026-12-20\",\n  \"details\": \"Urgent requirement\",\n  \"status\": \"Open\"\n}"
+            },
+            "url": "{{baseUrl}}/api/requests"
+          }
+        },
+        {
+          "name": "Update Request Status (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Fulfilled\"\n}"
+            },
+            "url": "{{baseUrl}}/api/requests/REQPOSTMAN01/status"
+          }
+        },
+        {
+          "name": "Delete Request (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/requests/REQPOSTMAN01"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Donation Camps",
+      "item": [
+        {
+          "name": "List Camps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/camps"
+          }
+        },
+        {
+          "name": "Create Camp (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"CMPPOSTMAN01\",\n  \"name\": \"City Blood Drive\",\n  \"organizer\": \"Red Cross\",\n  \"date\": \"2026-12-25\",\n  \"time\": \"10:00\",\n  \"state\": \"Telangana\",\n  \"district\": \"Hyderabad\",\n  \"venue\": \"Community Hall\",\n  \"phone\": \"9876512345\"\n}"
+            },
+            "url": "{{baseUrl}}/api/camps"
+          }
+        },
+        {
+          "name": "Delete Camp (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/camps/CMPPOSTMAN01"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Certificates",
+      "item": [
+        {
+          "name": "Search Certificates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/certificates/search?query=BDNPOSTMAN01"
+          }
+        },
+        {
+          "name": "Issue Certificate (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"CERTPOSTMAN01\",\n  \"donorId\": \"BDNPOSTMAN01\",\n  \"name\": \"Aarav Sharma\",\n  \"blood\": \"O+\",\n  \"date\": \"2026-12-19\",\n  \"place\": \"City Blood Bank\"\n}"
+            },
+            "url": "{{baseUrl}}/api/certificates"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users & Stock (Admin)",
+      "item": [
+        {
+          "name": "Update User Role (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"Admin\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users/USER_ID_HERE/role"
+          }
+        },
+        {
+          "name": "Delete User (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/USER_ID_HERE"
+          }
+        },
+        {
+          "name": "Update Blood Stock (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"units\": 5\n}"
+            },
+            "url": "{{baseUrl}}/api/stock/O%2B"
+          }
+        }
+      ]
+    }
+  ]
+}
